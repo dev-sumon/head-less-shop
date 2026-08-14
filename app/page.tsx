@@ -1,37 +1,41 @@
 import { getProducts } from "@/lib/wordpress";
+import ProductCard from "./components/ProductCard";
+import { Product } from "@/types/product";
+
 
 export default async function Home() {
   const products = await getProducts();
 
   return (
-    <main className="container mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold">Products list</h1>
+    <main className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <section className="border-b bg-white">
+        <div className="container mx-auto px-4 py-10">
+          <p className="text-sm font-medium uppercase tracking-wider text-gray-500">
+            Our Store
+          </p>
 
-      {products.map((product: any) => (
-        <div
-          key={product.databaseId}
-          className="border-b border-gray-200 pb-4 flex  gap-2"
-        >
-          <div className="flex gap-2">
-            <div>
-              <h2 className="text-lg font-bold">{product.name}</h2>
-              <p className="text-sm text-gray-500">ID: {product.databaseId}</p>
-              <p className="text-sm text-gray-500">Slug: {product.slug}</p>
-              <p className="text-sm text-gray-500">Price: {product.price}</p>
-            </div>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
+            Shop Products
+          </h1>
 
-            {product.image && (
-              <img
-                src={product.image.sourceUrl}
-                alt={product.image.altText || product.name}
-                width={200}
-                height={200}
-                className="object-cover"
-              />
-            )}
-          </div>
+          <p className="mt-2 max-w-2xl text-gray-500">
+            Browse our latest products and find something you love.
+          </p>
         </div>
-      ))}
+      </section>
+
+      {/* Products */}
+      <section className="container mx-auto px-4 py-10">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {products.map((product: Product) => (
+            <ProductCard
+              key={product.databaseId}
+              product={product}
+            />
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
